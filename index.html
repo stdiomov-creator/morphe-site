@@ -1264,30 +1264,17 @@
       justify-content: center;
       padding: 6px 12px calc(24px + env(safe-area-inset-bottom, 0px));
     }
-    /* Fixed portrait slot — always takes full body height at 9/16, wider videos center inside */
-    .vid-video-slot {
-      align-self: stretch;   /* take full body content height */
-      aspect-ratio: 9/16;    /* width derived from height */
-      max-width: 100%;       /* don't overflow body width */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #000;
-    }
-    .vid-video-slot .video-card {
+    /* Modal video card: always portrait 9/16 — Vimeo letterboxes wider content inside */
+    .vid-sheet-body .video-card {
       width: auto !important;
       height: auto !important;
       max-width: 100%;
       max-height: 100%;
-      aspect-ratio: 9/16;
-      border-radius: 0 !important;
+      aspect-ratio: 9/16 !important;
+      border-radius: 16px !important;
       border: none !important;
       overflow: hidden;
     }
-    .vid-video-slot .video-card.video-card--54 { aspect-ratio: 5/4; }
-    .vid-video-slot .video-card.video-card--h  { aspect-ratio: 16/9; }
 
     /* Hide section bridge — unnecessary on mobile */
     .section-bridge { display: none; }
@@ -3000,10 +2987,7 @@ function loadModalClient(header, animate) {
       });
     }
     card.appendChild(skel);
-    const slot = document.createElement('div');
-    slot.className = 'vid-video-slot';
-    slot.appendChild(card);
-    body.appendChild(slot);
+    body.appendChild(card);
     initVideoCard(card);
     // Remove skeleton once iframe is ready
     const removeSkel = () => skel.remove();
