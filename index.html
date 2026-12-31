@@ -67,18 +67,8 @@ section:focus, #hero:focus { outline:none; }
 .logo { --d:max(calc(var(--s)*49.5), 14.4px); position:absolute; z-index:1; left:max(calc(var(--s)*74), 20px); top:0; height:100%; display:flex; align-items:center; gap:calc(var(--d)*.27); mix-blend-mode:screen;
   clip-path:inset(0 -30px); /* never let the video's black reach past the menu bar */ }
 .logo:focus-visible { outline-offset:-3px; }
-/* drawn 3x larger and scaled back down, so it stays sharp while it tilts */
-.logo video { flex:none; width:calc(var(--d)*3.53); height:calc(var(--d)*3.53); margin:0 calc(var(--d)*-1.265); display:block; object-fit:cover; pointer-events:none; transition:scale .35s var(--back); animation:tumble 16s ease-in-out infinite; }
+.logo video { flex:none; width:calc(var(--d)/.85); height:calc(var(--d)/.85); margin:0 calc(var(--d)*-.088); display:block; object-fit:cover; pointer-events:none; transition:scale .35s var(--back); }
 .logo:hover video { scale:1.12; }
-/* slow 3D drift around all three axes */
-@keyframes tumble {
-  0%, 100% { transform:perspective(calc(var(--d)*3.2)) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(.3333); }
-  17% { transform:perspective(calc(var(--d)*3.2)) rotateX(16deg) rotateY(34deg) rotateZ(6deg) scale(.3333); }
-  34% { transform:perspective(calc(var(--d)*3.2)) rotateX(32deg) rotateY(6deg) rotateZ(-8deg) scale(.3333); }
-  50% { transform:perspective(calc(var(--d)*3.2)) rotateX(4deg) rotateY(-32deg) rotateZ(-12deg) scale(.3333); }
-  67% { transform:perspective(calc(var(--d)*3.2)) rotateX(-28deg) rotateY(-20deg) rotateZ(4deg) scale(.3333); }
-  84% { transform:perspective(calc(var(--d)*3.2)) rotateX(-18deg) rotateY(26deg) rotateZ(12deg) scale(.3333); }
-}
 
 /* ── HOMEPAGE ── */
 #hero { position:relative; height:100svh; min-height:calc(var(--u)*2160); background:var(--orange); overflow:hidden; }
