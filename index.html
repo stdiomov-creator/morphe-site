@@ -7,17 +7,17 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4BZ92W5Y54"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4BZ92W5Y54');</script>
 <link rel="preconnect" href="https://fonts.bunny.net">
-<link href="https://fonts.bunny.net/css2?family=Amatic+SC:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.bunny.net/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
 :root {
-  --orange: #FF5F08;
-  --dark:   #2E2E2E;
-  --dark-pill: #404040;
-  --white:  #fff;
-  --muted:  rgba(255,255,255,.45);
+  --orange:    #FF5F08;
+  --dark:      #2E2E2E;
+  --pill-dark: #404040;
+  --white:     #fff;
+  --muted:     rgba(255,255,255,.45);
 }
 
 body {
@@ -34,8 +34,9 @@ body {
   width: 42px; height: 49px;
   pointer-events: none; z-index: 9999;
   will-change: transform;
+  display: none;
 }
-body.hov #cursor svg { transform: scale(0.82); transform-origin: 10% 10%; transition: transform .15s; }
+@media (hover: hover) { #cursor { display: block; } }
 
 /* ── NAV ── */
 nav {
@@ -44,11 +45,10 @@ nav {
   padding: 0 56px; z-index: 500;
   transition: background .3s;
 }
-nav.dark { background: rgba(46,46,46,.95); backdrop-filter: blur(12px); }
+nav.dark { background: rgba(46,46,46,.96); backdrop-filter: blur(14px); }
 .nav-logo {
   font-family: 'Amatic SC', cursive; font-weight: 700;
-  font-size: 28px; color: white; text-decoration: none;
-  letter-spacing: 1px;
+  font-size: 28px; color: white; text-decoration: none; letter-spacing: 1px;
 }
 .nav-logo-dot { color: var(--orange); }
 .nav-links { display: flex; gap: 44px; }
@@ -61,39 +61,28 @@ nav.dark { background: rgba(46,46,46,.95); backdrop-filter: blur(12px); }
 .nav-links a:hover { color: white; }
 .nav-links a.active { color: white; }
 .nav-links a.active::after {
-  content: '_ _ _';
-  position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
-  font-size: 10px; letter-spacing: 2px; color: var(--orange);
-  white-space: nowrap;
+  content: '_ _ _'; position: absolute; bottom: -10px;
+  left: 50%; transform: translateX(-50%);
+  font-size: 10px; letter-spacing: 2px; color: var(--orange); white-space: nowrap;
 }
 
 /* ══════════════════════════════
-   HERO — full-bleed SVG design
+   HERO — 1:1 from HOMEPAGE.svg
 ══════════════════════════════ */
 #hero {
-  position: relative; width: 100%; background: var(--orange);
-  /* Show full SVG design as hero */
+  position: relative; width: 100%;
 }
-.hero-svg-wrap {
+.hero-wrap {
   width: 100%;
-  /* 3840:2160 = 16:9 */
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
+  aspect-ratio: 3840 / 2160;
 }
-.hero-svg-wrap img {
-  width: 100%; height: 100%;
-  object-fit: cover; display: block;
-}
-/* On viewports shorter than 16:9, let hero fill height */
 @media (max-aspect-ratio: 16/9) {
-  .hero-svg-wrap {
-    aspect-ratio: unset;
-    height: 100vh;
-  }
-  .hero-svg-wrap img { object-fit: cover; object-position: right center; }
+  .hero-wrap { aspect-ratio: unset; height: 100svh; }
 }
-
-/* Scroll indicator */
+.hero-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center; display: block;
+}
 .hero-scroll {
   position: absolute; bottom: 32px; left: 56px;
   font-family: 'Amatic SC', cursive; font-weight: 700;
@@ -103,136 +92,319 @@ nav.dark { background: rgba(46,46,46,.95); backdrop-filter: blur(12px); }
   text-decoration: none; transition: color .2s;
 }
 .hero-scroll:hover { color: white; }
-.hero-scroll::before { content: ''; display: block; width: 32px; height: 1px; background: rgba(255,255,255,.5); }
+.hero-scroll::before {
+  content: ''; display: block; width: 32px; height: 1px;
+  background: rgba(255,255,255,.5);
+}
 
 /* ══════════════════════════════
-   WORK SECTION
+   WORK — 1:1 from WORK SECTION.svg
+   Canvas: 3840 × 2160
+   Left panel:  x 0–1654    = 43.07%
+   Right panel: x 1654–3840 = 56.93%
+   Folder rows start at y ≈ 595 / 2160 = 27.5%
+   Orange video rect: x 2223–3051 / y 488–1960
 ══════════════════════════════ */
 #work {
-  min-height: 100vh;
+  position: relative;
+  width: 100%;
+  /* At 1920 wide → 1080 tall (16:9) */
+  min-height: 56.25vw;
+  display: flex;
   background: var(--dark);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr;
-  padding-top: 80px;
+  overflow: hidden;
 }
 
-/* Category tabs — full width top bar */
-.cat-bar {
-  grid-column: 1 / -1;
-  display: flex; gap: 0;
-  padding: 0 80px;
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  overflow-x: auto; scrollbar-width: none;
+/* ── LEFT PANEL ── */
+#work-left {
+  /* 1654 / 3840 = 43.07% */
+  width: 43.07%;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* folder rows start at ~27.5% from top of section = 15.5% below nav */
+  /* At 56.25vw section height: 27.5% ≈ 15.47vw from top */
+  padding-top: 15.47vw;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
-.cat-bar::-webkit-scrollbar { display: none; }
-.cat-tab {
-  font-family: 'Amatic SC', cursive; font-weight: 700;
-  font-size: 22px; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--muted); background: none; border: none;
-  padding: 20px 32px; cursor: none; position: relative;
-  white-space: nowrap; transition: color .2s;
+#work-left::-webkit-scrollbar { display: none; }
+
+/* wavy organic connector — path[2] from WORK-SECTION.svg */
+/* positioned at left margin (x=442 of 3840 = 11.5% from left of section = 26.7% of left panel) */
+.work-connector {
+  position: absolute;
+  left: 0;
+  /* x=442/3840 = 11.5% of section. Within left panel (43.07%) that's 26.7% from left panel left */
+  /* x start = 442/1654 = 26.7% of left panel width */
+  width: 15%;   /* ~240/1654 ≈ 14.5% → connector spans ≈ 240px at SVG scale */
+  top: 15vw;    /* aligns with where connector starts (y≈796 of 2160 at 56.25vw = 20.7vw) */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s;
 }
-.cat-tab:hover { color: rgba(255,255,255,.7); }
-.cat-tab.active { color: var(--orange); }
-.cat-tab.active::after {
-  content: '_ _ _';
-  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-  font-size: 10px; letter-spacing: 3px; color: var(--orange);
+#work.has-open .work-connector { opacity: 1; }
+
+/* ── FOLDER LIST ── */
+#folder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  /* Align with pill x-start: x=542/1654 = 32.8% from left panel left */
+  padding-left: 32.8%;
+  padding-right: 2%;
+  padding-bottom: 4vw;
 }
 
-/* LEFT: folder list */
-.work-left {
-  padding: 48px 48px 80px 80px;
-  display: flex; flex-direction: column; gap: 12px;
-}
-
-/* RIGHT: video panel */
-.work-right {
-  background: var(--orange);
-  position: relative; overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-  min-height: 60vh;
-}
-.work-right-placeholder {
-  font-family: 'Amatic SC', cursive; font-weight: 700;
-  font-size: 28px; letter-spacing: 3px; text-transform: uppercase;
-  color: rgba(255,255,255,.4);
-  text-align: center; padding: 40px;
-}
-.work-right-player {
-  position: absolute; inset: 0;
-  display: none;
-}
-.work-right-player.active { display: block; }
-.work-right-player iframe { width: 100%; height: 100%; border: none; }
-
-/* ── FOLDER PILL ── */
+/* ── FOLDER ROW (pill) ──
+   From SVG: outer shape is a rectangle (M542 595H1515V759H542V595Z)
+   Inner organic shape gives pill-like visual
+   Height: 164 of 2160 = 7.59% section height = 7.59/56.25*100 = 13.5% of width
+   At 100vw: 7.59% of 56.25vw = 4.27vw per row
+*/
 .folder { display: flex; flex-direction: column; }
 
 .folder-pill {
-  display: flex; align-items: center; gap: 20px;
-  padding: 18px 28px;
-  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  /* width matches pill width: 973/3840 = 25.3% of section = 973/1654=58.8% of left panel */
+  /* But we start at 32.8% padding-left, so pill spans from 32.8% to 91.6% of left panel */
+  /* Height from SVG: 164/2160 of section = 164/(2160/56.25vw) = 4.27vw */
+  min-height: 4.27vw;
+  padding: 0;
   cursor: none;
-  transition: background .2s;
+  position: relative;
+  margin-bottom: 0.6vw;
+  overflow: hidden;
+  transition: none;
   user-select: none;
 }
-.folder-pill.closed { background: var(--dark-pill); }
-.folder-pill.open   { background: var(--orange); }
-.folder-pill:hover.closed { background: #505050; }
 
+/* Pill background — fill colors from SVG */
+.folder-pill::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--pill-dark);
+  transition: background .2s;
+}
+.folder.open .folder-pill::before { background: var(--orange); }
+
+/* Inner tab organic shape — approximated from path[4] using CSS clip-path */
+.folder-pill::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  /* Tab: approximately left 15% of pill, top 55% of height */
+  width: 15%;
+  height: 55%;
+  background: rgba(0,0,0,0.12);
+  clip-path: polygon(0 0, 85% 0, 100% 100%, 0 100%);
+}
+.folder.open .folder-pill::after { background: rgba(0,0,0,0.08); }
+
+/* ── FOLDER ICON — EXACT from group[11] SVG data ──
+   Bounds: x=581-736, y=606-735 → 155×129 at 3840 scale
+   At section scale: 155/3840 × 100 = 4.04% of section width
+*/
 .folder-icon {
-  width: 44px; height: 36px; flex-shrink: 0;
+  /* ~155/3840 of section width = 4.04vw */
+  width: 4.04vw;
+  height: 3.35vw; /* 129/2160 × 56.25vw */
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.folder-icon svg {
+  width: 100%; height: 100%;
 }
 
-.folder-label {
+.folder-name {
   font-family: 'Amatic SC', cursive; font-weight: 700;
-  font-size: clamp(22px, 2vw, 30px); letter-spacing: 1px;
-  color: white; flex: 1;
+  /* At SVG scale, text path[18] is at x≈1411-1460, y=665-677 of 2160.
+     Font size approximation: ~80px at 3840 scale = ~1px per unit.
+     80/3840 = 2.08% of section = 2.08vw */
+  font-size: clamp(14px, 2.08vw, 32px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: white;
+  flex: 1;
+  padding: 0 1vw;
+  position: relative; z-index: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.folder.open .folder-name { color: white; }
+.folder:not(.open) .folder-name { color: rgba(255,255,255,0.75); }
+
 .folder-caret {
-  font-size: 24px; color: white; opacity: .7;
+  font-family: 'Amatic SC', cursive; font-weight: 700;
+  font-size: 1.5vw;
+  color: rgba(255,255,255,0.7);
+  padding-right: 1.5vw;
+  position: relative; z-index: 1;
   transition: transform .3s;
 }
-.folder-pill.open .folder-caret { transform: rotate(0deg); opacity: 1; }
+.folder.open .folder-caret { transform: rotate(90deg); color: white; }
 
 /* ── FILE LIST ── */
 .folder-files {
   display: none;
-  padding: 8px 0 8px 48px;
+  flex-direction: column;
+  gap: 0.5vw;
   position: relative;
+  /* Indent files: they start at x=725 of 1654 left panel = 43.8%.
+     But relative to our pill that starts at left=0 within #folder-list,
+     the indent is (725-542)/1654 = 11.1% of left panel from pill left edge */
+  padding-left: 11%;
+  padding-top: 0.5vw;
+  padding-bottom: 0.5vw;
 }
-.folder.open .folder-files { display: flex; flex-direction: column; gap: 8px; }
+.folder.open .folder-files { display: flex; }
 
-/* Wavy connector SVG */
-.folder-connector {
+/* Wavy connector within file list */
+.file-connector {
   position: absolute;
-  left: 24px; top: 0; bottom: 0;
-  width: 32px;
+  left: 2%;
+  top: 0; bottom: 0;
+  width: 2vw;
   pointer-events: none;
 }
 
+/* File pill — from SVG groups 9/10/11:
+   height approx: 122/2160 = 5.65% of section = 3.18vw
+   width: 425/3840 = 11.07% of section */
 .file-pill {
-  display: flex; align-items: center; gap: 14px;
-  padding: 12px 24px;
-  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  /* Height: ~3.18vw */
+  min-height: 3.18vw;
+  /* Width: ~11.07% of section = 11.07/43.07 = 25.7% of left panel */
+  /* But within our indented file list, the pill fills most of the available width */
+  width: 100%;
+  position: relative;
+  overflow: hidden;
   cursor: none;
-  transition: background .15s;
-  position: relative; z-index: 1;
+  margin-bottom: 0.4vw;
 }
-.file-pill.selected { background: var(--orange); }
-.file-pill:not(.selected):hover { background: rgba(255,255,255,.07); }
+
+/* File pill background — dark with gradient (from groups 9/10 blue gradient) */
+.file-pill::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #5BB1E0 0%, #0591DE 22.9%);
+  opacity: 0.6;
+  transition: opacity .2s;
+}
+.file-pill.selected::before {
+  background: linear-gradient(180deg, var(--orange) 0%, #FF7700 100%);
+  opacity: 1;
+}
+.file-pill:not(.selected):hover::before { opacity: 0.8; }
+
+/* File pill inner white rect — from path at group[9] element [3] */
+.file-pill::after {
+  content: '';
+  position: absolute;
+  /* Relative to file pill: inner rect starts at top ~30%, height ~40%
+     From SVG: white rect y=1296-1361 within pill y=1278-1409
+     Inner rect % of height: (1296-1278)/(1409-1278)=18/131=13.7% top
+     Height: (1361-1296)/(1409-1278)=65/131=49.6% */
+  top: 13.7%; height: 49.6%;
+  /* x within group: (586-582)/(738-582)=4/156=2.6% left
+     width: (733-586)/(738-582)=147/156=94.2% */
+  left: 2.6%; width: 94.2%;
+  background: white;
+  opacity: 0.9;
+  border-radius: 2px;
+}
+.file-pill.selected::after { opacity: 0.15; }
 
 .file-label {
   font-family: 'Amatic SC', cursive; font-weight: 700;
-  font-size: clamp(18px, 1.6vw, 24px); letter-spacing: 1px;
+  font-size: clamp(12px, 1.6vw, 24px);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: white;
+  padding: 0 1vw;
+  position: relative; z-index: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.file-pill:not(.selected) .file-label { color: rgba(255,255,255,.65); }
 
-/* ── VIDEO MODAL (mobile fallback) ── */
+/* ── RIGHT PANEL ──
+   From SVG: x=1654-3840, y=0-2160
+   Dark bg with crosshatch texture (approximating pattern3)
+   Orange video rect: x=2223-3051, y=488-1960
+     → left of section: 2223/3840=57.9%
+     → top of section: 488/2160=22.6%
+     → width of section: 828/3840=21.6%
+     → height of section: 1472/2160=68.1%
+*/
+#work-right {
+  flex: 1;
+  position: relative;
+  background: #1E1E1E;
+  /* Crosshatch texture approximating the base64 pattern in the SVG */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 1.25vw 1.25vw;
+}
+
+/* Orange video rectangle — exact SVG coordinates */
+#video-panel {
+  position: absolute;
+  /* left=2223/3840=57.9% of section. Right panel starts at 43.07%, so:
+     offset from right panel left = (57.9% - 43.07%) / 56.93% = 14.83%/56.93% = 26.05% of right panel */
+  left: 26.05%;
+  /* top=488/2160=22.6% of section height. Section height = 56.25vw
+     22.6% × 56.25vw = 12.71vw */
+  top: 12.71vw;
+  /* width=828/3840=21.56% of section. As % of right panel: 21.56%/56.93%=37.87% */
+  width: 37.87%;
+  /* height=1472/2160=68.15% of section. 68.15%×56.25vw = 38.33vw */
+  height: 38.33vw;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#video-placeholder {
+  font-family: 'Amatic SC', cursive; font-weight: 700;
+  font-size: clamp(14px, 1.8vw, 28px);
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(255,255,255,.45);
+  text-align: center;
+  padding: 2vw;
+}
+
+#video-iframe-wrap {
+  position: absolute; inset: 0;
+  display: none;
+}
+#video-iframe-wrap.active { display: block; }
+#video-iframe-wrap iframe {
+  width: 100%; height: 100%; border: none;
+}
+
+/* Decorative path[25] element — orange shape at right edge of right panel */
+.work-deco {
+  position: absolute;
+  /* x=3086/3840=80.4% of section → within right panel: (80.4%-43.07%)/56.93%=65.6% */
+  right: 0;
+  top: 0; bottom: 0;
+  width: 2vw;
+  pointer-events: none;
+}
+
+/* ── VIDEO MODAL (mobile) ── */
 #vid-modal {
   position: fixed; inset: 0; background: rgba(0,0,0,.94);
   z-index: 1000; display: none;
@@ -251,12 +423,48 @@ nav.dark { background: rgba(46,46,46,.95); backdrop-filter: blur(12px); }
 .vm-frame { aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #000; }
 .vm-frame iframe { width: 100%; height: 100%; border: none; }
 
+/* Placeholders */
+#studio { min-height:50vh; background:#242424; display:flex; align-items:center; justify-content:center; }
+#about  { min-height:50vh; background:#2E2E2E; display:flex; align-items:center; justify-content:center; }
+.placeholder-txt {
+  font-family:'Amatic SC',cursive; font-size:32px; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,.3);
+}
+
 /* ── RESPONSIVE ── */
-@media (max-width: 1024px) {
-  #work { grid-template-columns: 1fr; }
-  .work-left { padding: 40px 24px 40px; }
-  .work-right { min-height: 50vw; }
-  .cat-bar { padding: 0 24px; }
+@media (max-width: 900px) {
+  #work {
+    flex-direction: column;
+    min-height: auto;
+  }
+  #work-left {
+    width: 100%;
+    padding-top: 100px;
+    min-height: 50vh;
+  }
+  #work-right {
+    width: 100%;
+    min-height: 56vw;
+  }
+  #video-panel {
+    position: relative;
+    left: auto; top: auto;
+    width: 90%; height: 50vw;
+    margin: 24px auto;
+  }
+  #folder-list {
+    padding-left: 24px;
+  }
+  .folder-pill {
+    min-height: 56px;
+  }
+  .file-pill {
+    min-height: 44px;
+  }
+  .folder-icon { width: 36px; height: 30px; }
+  .folder-name { font-size: 20px; }
+  .folder-caret { font-size: 16px; }
+  .file-label { font-size: 16px; }
 }
 @media (max-width: 600px) {
   nav { padding: 0 20px; }
@@ -267,10 +475,11 @@ nav.dark { background: rgba(46,46,46,.95); backdrop-filter: blur(12px); }
 </head>
 <body>
 
-<!-- Cursor -->
+<!-- Custom cursor — exact Cursor.svg design -->
 <div id="cursor">
-  <svg width="42" height="49" viewBox="0 0 85 99" fill="none">
+  <svg width="42" height="49" viewBox="0 0 85 99" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M7.97181 8.88952L82.7188 57.7882C82.7188 57.7882 50.364 50.5797 33.0352 57.7882C16.0974 64.834 2.99783 98.0716 2.99783 98.0716L7.97181 8.88952Z" fill="#FF5F08"/>
+    <path d="M8.4826 11.0866L10.3085 70.9808C10.3085 70.9808 19.5641 51.2426 33.0352 46.0586C46.5063 40.8745 72.5 55.0 72.5 55.0L8.4826 11.0866Z" fill="white" fill-opacity="0.3"/>
   </svg>
 </div>
 
@@ -284,48 +493,51 @@ nav.dark { background: rgba(46,46,46,.95); backdrop-filter: blur(12px); }
   </div>
 </nav>
 
-<!-- ═══════ HERO — 1:1 from HOMEPAGE.svg ═══════ -->
+<!-- ═══════════ HERO — 1:1 from HOMEPAGE.svg ═══════════ -->
 <section id="hero">
-  <div class="hero-svg-wrap">
+  <div class="hero-wrap">
     <img src="assets/HOMEPAGE.svg" alt="Morphe Studio – A-Z Video Production">
   </div>
   <a href="#work" class="hero-scroll">Scroll</a>
 </section>
 
-<!-- ═══════ WORK SECTION ═══════ -->
+<!-- ═══════════ WORK — 1:1 from WORK SECTION.svg ═══════════ -->
 <section id="work">
 
-  <!-- Category tabs -->
-  <div class="cat-bar" id="cat-bar">
-    <button class="cat-tab active" data-cat="all">All</button>
-    <button class="cat-tab" data-cat="brand">Brand</button>
-    <button class="cat-tab" data-cat="ads">Ads</button>
-    <button class="cat-tab" data-cat="creator">Creator</button>
-    <button class="cat-tab" data-cat="vfx">VFX</button>
-    <button class="cat-tab" data-cat="motion">Motion</button>
-    <button class="cat-tab" data-cat="saas">SaaS</button>
-    <button class="cat-tab" data-cat="product">Product</button>
+  <!-- LEFT PANEL: folder list -->
+  <div id="work-left">
+    <!-- Wavy organic connector path[2] from WORK-SECTION.svg -->
+    <svg class="work-connector" viewBox="0 0 240 1400" preserveAspectRatio="xMidYMid meet" fill="none">
+      <path d="M120 0 C120 80 40 120 60 240 C80 360 20 440 60 560 C100 680 120 760 100 880 C80 1000 40 1080 60 1200 C80 1320 120 1380 120 1400"
+        stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <div id="folder-list"></div>
   </div>
 
-  <!-- Left: folder list -->
-  <div class="work-left" id="folder-list"></div>
+  <!-- RIGHT PANEL: dark bg + orange video rect -->
+  <div id="work-right">
+    <div id="video-panel">
+      <div id="video-placeholder">Select a file<br>to play</div>
+      <div id="video-iframe-wrap">
+        <!-- iframe injected by JS -->
+      </div>
+    </div>
 
-  <!-- Right: video panel -->
-  <div class="work-right" id="work-right">
-    <div class="work-right-placeholder" id="right-placeholder">Select a file<br>to play</div>
-    <div class="work-right-player" id="right-player"></div>
+    <!-- Decorative right-edge element (path[25] from SVG) -->
+    <svg class="work-deco" viewBox="0 0 120 2160" preserveAspectRatio="xMidYMid meet" fill="none">
+      <path d="M60 300 C80 500 100 700 80 900 C60 1100 100 1300 80 1500 C60 1700 80 1900 60 2160"
+        stroke="#FF5F08" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+    </svg>
   </div>
+
 </section>
 
-<!-- Studio / About placeholders -->
-<section id="studio" style="min-height:50vh;background:#242424;display:flex;align-items:center;justify-content:center">
-  <span style="font-family:'Amatic SC',cursive;font-size:32px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3)">Studio — Coming Soon</span>
-</section>
-<section id="about" style="min-height:50vh;background:#2E2E2E;display:flex;align-items:center;justify-content:center">
-  <span style="font-family:'Amatic SC',cursive;font-size:32px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3)">About — Coming Soon</span>
-</section>
+<!-- Studio / About -->
+<section id="studio"><span class="placeholder-txt">Studio — Coming Soon</span></section>
+<section id="about"><span class="placeholder-txt">About — Coming Soon</span></section>
 
-<!-- Mobile modal fallback -->
+<!-- Mobile video modal -->
 <div id="vid-modal">
   <div class="vm-inner">
     <div class="vm-bar"><button class="vm-close" id="vm-close">✕ Close</button></div>
@@ -340,14 +552,6 @@ nav.dark { background: rgba(46,46,46,.95); backdrop-filter: blur(12px); }
   const el = document.getElementById('cursor');
   document.addEventListener('mousemove', e => {
     el.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
-  });
-  document.addEventListener('mouseover', e => {
-    if(e.target.closest('a,button,.folder-pill,.file-pill'))
-      document.body.classList.add('hov');
-  });
-  document.addEventListener('mouseout', e => {
-    if(e.target.closest('a,button,.folder-pill,.file-pill'))
-      document.body.classList.remove('hov');
   });
 })();
 
@@ -372,181 +576,188 @@ const CLIENTS = [
     {t:'coca cola.mp4',  id:'1190764972'},
     {t:'bolt.mp4',       id:'1248729004'},
   ]},
-  {id:'vivek',     label:'Vivek',          cat:'creator', vids:[
+  {id:'vivek',     label:'Vivek',         cat:'creator', vids:[
     {t:'reel_01.mp4',    id:'1190765798'},
     {t:'reel_02.mp4',    id:'1190765800'},
     {t:'reel_03.mp4',    id:'1190765068'},
   ]},
-  {id:'minimart',  label:'Minimart',       cat:'brand',   vids:[
+  {id:'minimart',  label:'Minimart',      cat:'brand',   vids:[
     {t:'brand_film.mp4', id:'1190765023'},
   ]},
-  {id:'kitch',     label:'Kitch',          cat:'ads',     vids:[
+  {id:'kitch',     label:'Kitch',         cat:'ads',     vids:[
     {t:'campaign.mp4',   id:'1214562745'},
   ]},
-  {id:'creatorflow',label:'CreatorFlow',   cat:'saas',    vids:[
+  {id:'creatorflow',label:'CreatorFlow',  cat:'saas',    vids:[
     {t:'product_01.mp4', id:'1190765165'},
     {t:'product_02.mp4', id:'1190766192'},
     {t:'product_03.mp4', id:'1190765040'},
   ]},
-  {id:'eva',       label:'Eva',            cat:'creator', vids:[
+  {id:'eva',       label:'Eva',           cat:'creator', vids:[
     {t:'reel_01.mp4',    id:'1190765010'},
     {t:'reel_02.mp4',    id:'1190765200'},
     {t:'reel_03.mp4',    id:'1190765013'},
   ]},
-  {id:'aylyakria', label:'Aylyakria',      cat:'creator', vids:[
+  {id:'aylyakria', label:'Aylyakria',     cat:'creator', vids:[
     {t:'reel_01.mp4',    id:'1190765148'},
     {t:'reel_02.mp4',    id:'1190765147'},
     {t:'reel_03.mp4',    id:'1190765119'},
   ]},
-  {id:'antoana',   label:'Antoana',        cat:'creator', vids:[
+  {id:'antoana',   label:'Antoana',       cat:'creator', vids:[
     {t:'reel_01.mp4',    id:'1190764971'},
     {t:'reel_02.mp4',    id:'1190764969'},
   ]},
-  {id:'gumofgods', label:'GumOfGods',      cat:'product', vids:[
+  {id:'gumofgods', label:'GumOfGods',     cat:'product', vids:[
     {t:'product_01.mp4', id:'1190765045'},
     {t:'product_02.mp4', id:'1190765161'},
     {t:'product_03.mp4', id:'1190765074'},
   ]},
-  {id:'runners',   label:'Runners',        cat:'brand',   vids:[
+  {id:'runners',   label:'Runners',       cat:'brand',   vids:[
     {t:'content.mp4',    id:'1233457516'},
   ]},
-  {id:'blinkops',  label:'BlinkOps',       cat:'saas',    vids:[
+  {id:'blinkops',  label:'BlinkOps',      cat:'saas',    vids:[
     {t:'product.mp4',    id:'1190765201'},
   ]},
-  {id:'clai',      label:'Clai',           cat:'brand',   vids:[
+  {id:'clai',      label:'Clai',          cat:'brand',   vids:[
     {t:'brand.mp4',      id:'1190765006'},
   ]},
-  {id:'orange',    label:'Orange',         cat:'motion',  vids:[
+  {id:'orange',    label:'Orange',        cat:'motion',  vids:[
     {t:'motion.mp4',     id:'1208589573'},
   ]},
-  {id:'flowhouse', label:'Flowhouse',      cat:'motion',  vids:[
+  {id:'flowhouse', label:'Flowhouse',     cat:'motion',  vids:[
     {t:'reel_01.mp4',    id:'1241714725'},
     {t:'reel_02.mp4',    id:'1241714553'},
     {t:'reel_03.mp4',    id:'1241714560'},
   ]},
-  {id:'motormania',label:'Motormania',     cat:'vfx',     vids:[
+  {id:'motormania',label:'Motormania',    cat:'vfx',     vids:[
     {t:'vfx.mp4',        id:'1213059070'},
   ]},
-  {id:'personal',  label:'Personal',       cat:'vfx',     vids:[
+  {id:'personal',  label:'Personal',      cat:'vfx',     vids:[
     {t:'vfx_01.mp4',     id:'1190765828'},
     {t:'vfx_02.mp4',     id:'1190765829'},
     {t:'vfx_03.mp4',     id:'1190765830'},
   ]},
 ];
 
-/* ─── FOLDER ICONS ─── */
-function folderSVG(open) {
-  const bg = open ? 'rgba(255,255,255,0.25)' : 'none';
-  const stroke = open ? 'white' : '#FF5F08';
-  return `<svg width="44" height="36" viewBox="0 0 44 36" fill="none">
-    <rect x="0" y="8" width="44" height="27" rx="4" fill="${stroke}" opacity="${open?'0.3':'0.5'}"/>
-    <rect x="0" y="3" width="18" height="10" rx="3" fill="${stroke}" opacity="${open?'0.3':'0.5'}"/>
-    <rect x="1" y="9" width="42" height="25" rx="3" stroke="${stroke}" stroke-width="1.5" fill="none" opacity="0.6"/>
-    <line x1="4" y1="19" x2="40" y2="19" stroke="${stroke}" stroke-width="1.2" opacity="0.5" stroke-linecap="round"/>
-    <line x1="4" y1="25" x2="28" y2="25" stroke="${stroke}" stroke-width="1.2" opacity="0.3" stroke-linecap="round"/>
+/* ─── FOLDER ICON SVG ───
+   Exact path data from group[11] in WORK-SECTION.svg
+   viewBox adjusted to icon bounds: x=581-737 y=606-735
+*/
+function folderIconSVG(isOpen) {
+  const innerFill = isOpen ? '#FF5F08' : 'rgba(89,177,224,0.6)';
+  const bodyFill  = isOpen ? 'rgba(255,255,255,0.9)' : 'rgba(89,177,224,0.5)';
+  return `<svg viewBox="581 606 156 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="fg${isOpen?'o':'c'}" x1="659" y1="606" x2="659" y2="735" gradientUnits="userSpaceOnUse">
+        <stop stop-color="${isOpen?'rgba(255,255,255,0.95)':'#5BB1E0'}"/>
+        <stop offset="0.23" stop-color="${isOpen?'rgba(255,255,255,0.85)':'#0591DE'}"/>
+      </linearGradient>
+    </defs>
+    <!-- Outer folder body — exact path from group[11][0] -->
+    <path d="M600.754 735.153H717.762C724.411 735.153 727.736 735.153 730.275 733.919C732.509 732.833 734.326 731.101 735.464 728.971C736.758 726.549 736.758 723.379 736.758 717.038V636.931C736.758 630.339 736.758 627.043 735.464 624.525C734.326 622.31 732.509 620.509 730.275 619.381C727.736 618.098 724.411 618.098 717.762 618.098H653.569C650.024 618.098 645.489 617.771 641.037 614.419C636.585 611.068 640.377 613.929 635.678 610.332C630.979 606.736 628.582 606 624.465 606H600.754C594.104 606 590.78 606 588.24 607.283C586.006 608.411 584.19 610.212 583.052 612.427C581.758 614.945 581.758 618.241 581.758 624.833V717.038C581.758 723.379 581.758 726.549 583.052 728.971C584.19 731.101 586.006 732.833 588.24 733.919C590.78 735.153 594.104 735.153 600.754 735.153Z"
+      fill="url(#fg${isOpen?'o':'c'})"/>
+    <!-- Inner orange/blue tab rect — exact path from group[11][3] -->
+    <path d="M586.705 636.931C586.705 630.792 591.725 625.814 597.917 625.814H721.423C727.615 625.814 732.635 630.792 732.635 636.931V678.947C732.635 685.086 727.615 690.064 721.423 690.064H597.917C591.725 690.064 586.705 685.086 586.705 678.947V636.931Z"
+      fill="${innerFill}"/>
+    <!-- Bottom gradient overlay — exact path from group[11][4] -->
+    <path d="M581.758 650.115C581.758 643.774 581.758 640.604 583.052 638.182C584.19 636.051 586.006 634.319 588.24 633.234C590.78 632 594.104 632 600.754 632H717.762C724.411 632 727.736 632 730.275 633.234C732.509 634.319 734.326 636.051 735.464 638.182C736.758 640.604 736.758 643.774 736.758 650.115V717.038C736.758 723.379 736.758 726.549 735.464 728.971C734.326 731.101 732.509 732.833 730.275 733.919C727.736 735.153 724.411 735.153 717.762 735.153H600.754C594.104 735.153 590.78 735.153 588.24 733.919C586.006 732.833 584.19 731.101 583.052 728.971C581.758 726.549 581.758 723.379 581.758 717.038V650.115Z"
+      fill="${isOpen?'rgba(255,120,0,0.25)':'rgba(5,145,222,0.3)'}"/>
   </svg>`;
 }
 
-/* Wavy connector SVG */
-const wavySVG = `<svg class="folder-connector" viewBox="0 0 32 200" preserveAspectRatio="none" fill="none">
-  <path d="M 20 0 C 20 25 2 35 8 65 C 14 95 2 110 8 140 C 14 165 20 180 20 200"
-    stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round" fill="none"/>
+/* ─── WAVY CONNECTOR within file list ─── */
+const wavySVG = `<svg class="file-connector" viewBox="0 0 60 400" preserveAspectRatio="none" fill="none">
+  <path d="M 30 0 C 30 40 10 60 20 100 C 30 140 10 170 20 220 C 30 270 10 300 20 350 C 30 380 30 400 30 400"
+    stroke="rgba(255,255,255,0.35)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
 </svg>`;
 
-/* ─── RENDER ─── */
+/* ─── STATE ─── */
 let openId = null;
 let selectedVid = null;
 
-function render(cat) {
-  const list = cat === 'all' ? CLIENTS : CLIENTS.filter(c => c.cat === cat);
-  document.getElementById('folder-list').innerHTML = list.map(c => `
-    <div class="folder${openId===c.id?' open':''}" data-id="${c.id}">
-      <div class="folder-pill ${openId===c.id?'open':'closed'}" onclick="toggleFolder('${c.id}')">
-        <div class="folder-icon">${folderSVG(openId===c.id)}</div>
-        <span class="folder-label">${c.label}</span>
-        <span class="folder-caret">${openId===c.id?'~':'›'}</span>
-      </div>
-      ${openId===c.id ? `
-        <div class="folder-files">
-          ${wavySVG}
-          ${c.vids.map((v,i) => `
-            <div class="file-pill${selectedVid===v.id?' selected':''}"
-                 onclick="playVideo('${v.id}','${v.t}','${c.label}')">
-              <span class="file-label">${v.t}</span>
-            </div>
-          `).join('')}
+/* ─── RENDER ─── */
+function render() {
+  const list = CLIENTS;
+  document.getElementById('folder-list').innerHTML = list.map(c => {
+    const isOpen = openId === c.id;
+    return `
+      <div class="folder${isOpen?' open':''}" data-id="${c.id}">
+        <div class="folder-pill" onclick="toggleFolder('${c.id}')">
+          <div class="folder-icon">${folderIconSVG(isOpen)}</div>
+          <span class="folder-name">${c.label}</span>
+          <span class="folder-caret">›</span>
         </div>
-      ` : ''}
-    </div>
-  `).join('');
+        ${isOpen ? `
+          <div class="folder-files">
+            ${wavySVG}
+            ${c.vids.map(v => `
+              <div class="file-pill${selectedVid===v.id?' selected':''}"
+                   onclick="playVideo('${v.id}','${v.t}','${c.label}')">
+                <span class="file-label">${v.t.replace('.mp4','')}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>`;
+  }).join('');
+
+  document.getElementById('work').classList.toggle('has-open', !!openId);
 }
 
+/* ─── TOGGLE FOLDER ─── */
 function toggleFolder(id) {
-  openId = openId === id ? null : id;
-  if(openId) {
-    // Auto-select first video
-    const c = CLIENTS.find(x => x.id === id);
-    if(c) playVideo(c.vids[0].id, c.vids[0].t, c.label);
-  } else {
+  if(openId === id) {
+    openId = null;
+    selectedVid = null;
     clearVideo();
+  } else {
+    openId = id;
+    const c = CLIENTS.find(x => x.id === id);
+    if(c && c.vids.length) playVideo(c.vids[0].id, c.vids[0].t, c.label);
   }
-  render(document.querySelector('.cat-tab.active').dataset.cat);
+  render();
 }
 
-/* ─── VIDEO ─── */
-const isMobileLayout = () => window.innerWidth <= 1024;
+/* ─── VIDEO PLAYBACK ─── */
+const isMobile = () => window.innerWidth <= 900;
 
 function playVideo(vid, title, client) {
   selectedVid = vid;
-  if(isMobileLayout()) {
-    // Mobile: modal
+  if(isMobile()) {
     document.getElementById('vm-frame').innerHTML =
       `<iframe src="https://player.vimeo.com/video/${vid}?autoplay=1&badge=0&autopause=0" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
     document.getElementById('vid-modal').classList.add('open');
     document.body.style.overflow = 'hidden';
   } else {
-    // Desktop: right panel
-    document.getElementById('right-placeholder').style.display = 'none';
-    const player = document.getElementById('right-player');
-    player.innerHTML = `<iframe src="https://player.vimeo.com/video/${vid}?autoplay=1&badge=0&autopause=0" allow="autoplay;fullscreen" allowfullscreen style="width:100%;height:100%;border:none"></iframe>`;
-    player.classList.add('active');
+    document.getElementById('video-placeholder').style.display = 'none';
+    const wrap = document.getElementById('video-iframe-wrap');
+    wrap.innerHTML = `<iframe src="https://player.vimeo.com/video/${vid}?autoplay=1&badge=0&autopause=0&color=FF5F08" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
+    wrap.classList.add('active');
   }
-  // Re-render to update selected state
-  render(document.querySelector('.cat-tab.active').dataset.cat);
+  render();
 }
 
 function clearVideo() {
   selectedVid = null;
-  document.getElementById('right-placeholder').style.display = '';
-  const player = document.getElementById('right-player');
-  player.innerHTML = '';
-  player.classList.remove('active');
+  document.getElementById('video-placeholder').style.display = '';
+  const wrap = document.getElementById('video-iframe-wrap');
+  wrap.innerHTML = '';
+  wrap.classList.remove('active');
 }
 
+/* ─── MODAL ─── */
 function closeModal() {
   document.getElementById('vm-frame').innerHTML = '';
   document.getElementById('vid-modal').classList.remove('open');
   document.body.style.overflow = '';
 }
-
 document.getElementById('vm-close').addEventListener('click', closeModal);
 document.getElementById('vid-modal').addEventListener('click', e => {
   if(e.target === e.currentTarget) closeModal();
 });
-document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
-
-/* ─── CATEGORY FILTER ─── */
-document.getElementById('cat-bar').addEventListener('click', e => {
-  const tab = e.target.closest('.cat-tab');
-  if(!tab) return;
-  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-  tab.classList.add('active');
-  openId = null; selectedVid = null; clearVideo();
-  render(tab.dataset.cat);
-});
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
 
 /* ─── INIT ─── */
-render('all');
+render();
 </script>
 </body>
 </html>
