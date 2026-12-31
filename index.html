@@ -29,8 +29,8 @@
 :root {
   --s:min(100vw / 3840, 100svh / 2160);
   --u:var(--s);
-  --tree:.65;         /* size of the whole folder list, 1 = as drawn in Figma */
-  --tabsize:.5;       /* size of Ads / Motion graphics / VFX, 1 = as drawn in Figma */
+  --tree:.5525;         /* size of the whole folder list, 1 = as drawn in Figma */
+  --tabsize:.55;      /* size of Ads / Motion graphics / VFX, 1 = as drawn in Figma */
   --navsize:.7;       /* size of the top menu, 1 = as drawn in Figma */
   --orange:#FF5F08; --dark:#2E2E2E; --hover:#404040;
   --ease:cubic-bezier(.22,.8,.24,1); --back:cubic-bezier(.3,1.5,.5,1);
@@ -45,7 +45,7 @@ section:focus { outline:none; }
 .tab:focus:not(:focus-visible) { outline:none; }
 
 /* ── CURSOR ── */
-#cursor { position:fixed; left:0; top:0; width:42px; height:49px; z-index:999; pointer-events:none; opacity:0; transform-origin:4px 4px; transition:opacity .15s, scale .18s var(--back); }
+#cursor { position:fixed; left:0; top:0; width:29.4px; height:34.3px; z-index:999; pointer-events:none; opacity:0; transform-origin:2.8px 3.1px; transition:opacity .15s, scale .18s var(--back); }
 #cursor.press { scale:.82; }
 @media (hover:hover) and (pointer:fine) {
   html.has-cursor, html.has-cursor * { cursor:none !important; }
@@ -68,17 +68,17 @@ section:focus { outline:none; }
 .hero-title { position:absolute; left:50%; top:50%; width:calc(var(--u)*3840); height:calc(var(--u)*2160); transform:translate(-50%,-50%); overflow:visible; }
 
 /* ── WORK SECTION ── */
-#work { background:var(--dark); min-height:100svh; }
+#work { background:var(--dark); min-height:100svh; overflow:clip; }
 .stage { position:relative; width:calc(var(--u)*3840); min-height:calc(var(--u)*2160); margin:0 auto; }
-.tabs { position:absolute; left:50%; top:calc(var(--u)*100); transform:translateX(-50%); width:calc(var(--u)*3840*var(--tabsize)); height:calc(var(--u)*300*var(--tabsize)); z-index:2; pointer-events:none; overflow:visible; }
+.tabs { position:absolute; left:calc(var(--u)*111); top:calc(var(--u)*356); width:calc(var(--u)*3840*var(--tabsize)); height:calc(var(--u)*300*var(--tabsize)); z-index:2; pointer-events:none; overflow:visible; }
 .tab { fill:#fff; pointer-events:all; cursor:pointer; transition:fill .25s; }
 .tab:hover, .tab[aria-selected=true] { fill:var(--orange); }
 .tab > g { transform:translateY(60px); opacity:0; transition:transform .6s var(--ease), opacity .4s; transition-delay:calc(var(--i)*.09s); }
 .in .tab > g { transform:none; opacity:1; }
 
 /* folder list */
-.list { position:relative; z-index:1; width:calc(var(--s)*1654); padding:calc(var(--s)*441) 0 calc(var(--s)*100); --u:calc(var(--s)*var(--tree)); }
-.list-in { margin-left:calc(var(--s)*370); width:max-content; }
+.list { position:relative; z-index:1; width:calc(var(--s)*1654); padding:calc(var(--s)*592) 0 calc(var(--s)*100); --u:calc(var(--s)*var(--tree)); }
+.list-in { margin-left:calc(var(--s)*423); width:max-content; }
 .folder { --pill:.4s; margin-bottom:calc(var(--u)*89); opacity:0; transform:translateX(calc(var(--u)*-70)); transition:opacity .16s, transform .16s, margin .45s var(--ease); }
 .show .folder { opacity:1; transform:none; transition:opacity .4s calc(var(--i)*.06s), transform .55s var(--ease) calc(var(--i)*.06s), margin .45s var(--ease); }
 .folder.open { margin-bottom:calc(var(--u)*114); }
@@ -137,8 +137,8 @@ section:focus { outline:none; }
 .open .pen { stroke-dashoffset:0; transition:stroke-dashoffset var(--d) ease-in-out var(--w); }
 
 /* video */
-.view { position:absolute; left:calc(var(--u)*1654); top:calc(var(--u)*300); width:calc(var(--u)*1879); height:calc(var(--u)*1700); }
-.grid { position:absolute; inset:0; width:100%; height:100%; stroke:#fff; stroke-opacity:.045; clip-path:inset(0 100% 0 0); transition:clip-path 1.1s var(--ease); }
+.view { position:absolute; left:calc(var(--u)*1654); top:calc(var(--u)*284); width:calc(var(--u)*1879); height:calc(var(--u)*1700); }
+.grid { position:absolute; inset:-24px; width:calc(100% + 48px); height:calc(100% + 48px); pointer-events:none; clip-path:inset(0 100% 0 0); transition:clip-path 1.1s var(--ease); }
 .in .grid { clip-path:inset(0); }
 .frame { --w:828; --h:1472; position:absolute; left:calc(var(--u)*983); top:calc(var(--u)*865);
   width:calc(var(--u)*var(--w)); height:calc(var(--u)*var(--h)); transform:translate(-50%,-50%); background:var(--orange); color:var(--orange);
@@ -201,18 +201,18 @@ section:focus { outline:none; }
 
 /* ── PHONES + PORTRAIT TABLETS ── */
 @media (max-width:760px), (orientation:portrait) {
-  :root { --s:calc(100vw / 1240); --tree:.85; }
+  :root { --s:calc(100vw / 1240); --tree:.72; }
   #hero { min-height:0; }
   .nav svg { width:76%; height:auto; padding:5px 0; }
   .hero-title { width:90vw; height:auto; }
   .stage { width:100%; min-height:0; padding:64px 0 40px; }
-  .tabs { position:static; transform:none; width:72%; height:auto; margin:0 auto; }
+  .tabs { position:static; width:79%; height:auto; margin:0 auto; }
   .view { position:relative; left:0; top:0; width:100%; height:auto; padding:32px 0; margin-top:40px; scroll-margin-top:44px; }
   .frame { position:relative; left:auto; top:auto; transform:none; margin:0 auto; --w:760; --h:1351; }
   .frame.f169 { --w:1120; --h:630; }
   .frame.f54 { --w:1060; --h:848; }
   .list { width:100%; padding:calc(var(--s)*80) 0 0; }
-  .list-in { margin-left:calc(var(--s)*-335); }
+  .list-in { margin-left:calc(var(--s)*-255); }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:0s !important; transition-delay:0s !important; animation-duration:.01s !important; animation-delay:0s !important; } }
 </style>
@@ -258,7 +258,7 @@ section:focus { outline:none; }
       <g class="tab" role="tab" tabindex="0" data-cat="vfx" aria-label="VFX" style="--i:2"><rect x="2495" y="70" width="180" height="180" fill="transparent"/><g><path d="M2550.56 194.64C2550.56 185.44 2549.68 175.92 2547.92 166.08C2546.24 156.24 2543.56 144.2 2539.88 129.96C2539.72 129.16 2539.36 127.92 2538.8 126.24C2537.36 121.76 2536.64 118.92 2536.64 117.72C2536.64 117 2536.92 116.36 2537.48 115.8C2538.12 115.24 2538.8 114.96 2539.52 114.96C2540.72 114.96 2541.84 115.96 2542.88 117.96C2543.92 119.88 2544.88 122.48 2545.76 125.76C2546.64 128.96 2547.6 132.96 2548.64 137.76C2549.6 142.32 2550.76 149.32 2552.12 158.76L2552.84 163.44L2554.28 174.12C2554.6 177.08 2554.88 179.2 2555.12 180.48C2556.8 171.68 2558.96 158.96 2561.6 142.32C2563.76 128.08 2565.28 118.36 2566.16 113.16H2568.8C2569.52 113.16 2570.16 113.44 2570.72 114C2571.28 114.48 2571.56 115.08 2571.56 115.8C2571.56 118.68 2571.2 121.8 2570.48 125.16C2569.84 128.44 2568.84 132.4 2567.48 137.04C2566.36 141.04 2565.6 144.04 2565.2 146.04C2564.88 148.04 2564.56 151.2 2564.24 155.52C2563.6 165.2 2562.6 173.88 2561.24 181.56C2560.36 186.2 2559.2 189.84 2557.76 192.48C2556.32 195.12 2554.68 196.44 2552.84 196.44L2550.56 194.64ZM2586.03 196.08C2584.83 196.08 2583.39 195.48 2581.71 194.28C2582.35 187.64 2582.87 177.44 2583.27 163.68C2583.67 149.36 2583.95 140.76 2584.11 137.88V135C2584.43 127.16 2584.59 121.72 2584.59 118.68C2584.59 117.56 2585.03 116.68 2585.91 116.04C2586.87 115.4 2587.95 115.08 2589.15 115.08C2591.95 115.08 2594.95 115.32 2598.15 115.8C2600.23 116.12 2601.87 116.64 2603.07 117.36C2604.35 118.08 2604.99 118.96 2604.99 120C2604.99 122.24 2602.95 123.36 2598.87 123.36C2597.35 122.56 2595.27 122.16 2592.63 122.16H2591.19V123.6C2591.19 126.72 2591.03 130.68 2590.71 135.48C2590.31 139.96 2590.11 144 2590.11 147.6V150.84H2591.07H2592.27C2596.19 150.84 2598.15 151.88 2598.15 153.96C2598.15 155 2597.71 155.84 2596.83 156.48C2596.03 157.12 2595.03 157.44 2593.83 157.44C2591.91 157.44 2590.35 157.24 2589.15 156.84V190.8C2589.15 194.32 2588.11 196.08 2586.03 196.08ZM2614.12 195.36C2613.16 195.36 2612.32 195.12 2611.6 194.64C2610.88 194.16 2610.52 193.48 2610.52 192.6C2610.52 190.04 2610.84 187.2 2611.48 184.08C2612.2 180.88 2613.2 177.08 2614.48 172.68L2615.68 168C2616.8 163.52 2617.36 159.64 2617.36 156.36C2617.36 154.04 2616.32 148.32 2614.24 139.2C2612.24 130.08 2610.8 124.88 2609.92 123.6V122.28C2609.12 121.56 2608.72 120.56 2608.72 119.28C2608.72 118.56 2609.08 118 2609.8 117.6C2610.52 117.12 2611.36 116.88 2612.32 116.88C2613.28 116.88 2614.08 117.56 2614.72 118.92C2615.92 121.16 2617.12 125.28 2618.32 131.28C2618.96 134 2619.4 136.28 2619.64 138.12L2620.48 142.56C2620.48 142.56 2620.64 141.6 2620.96 139.68L2621.32 137.28C2621.64 135.36 2621.84 134.08 2621.92 133.44C2622.24 131.28 2622.4 129.2 2622.4 127.2V125.04V123.24C2622.4 121 2622.76 119.28 2623.48 118.08C2624.28 116.88 2625.72 116 2627.8 115.44L2629.96 118.32C2629.4 119.2 2628.92 120.28 2628.52 121.56C2628.2 122.84 2628.04 123.96 2628.04 124.92C2627.96 125.48 2627.92 126.72 2627.92 128.64V129.96C2626.96 132.52 2625.96 137 2624.92 143.4C2623.88 149.72 2623.36 154.32 2623.36 157.2C2623.36 159.68 2623.88 162.84 2624.92 166.68C2626.04 170.44 2627.68 175.68 2629.84 182.4C2631.28 186.72 2632 189.88 2632 191.88C2632 192.68 2631.68 193.4 2631.04 194.04C2630.4 194.6 2629.64 194.88 2628.76 194.88C2627.4 194.88 2626.2 193.44 2625.16 190.56C2624.12 188.16 2623.24 185.12 2622.52 181.44C2621.56 176.96 2621 173.96 2620.84 172.44L2620.24 169.68L2619.16 178.56C2618.68 182.96 2618.04 186.64 2617.24 189.6V190.92C2617.24 193.88 2616.2 195.36 2614.12 195.36Z"/><g class="under"><g transform="translate(1420 0)"><path d="M1104.56 224.6C1103.52 224.6 1102.6 224.28 1101.8 223.64C1101 222.92 1100.6 222.08 1100.6 221.12C1100.6 220.16 1101.56 219.32 1103.48 218.6C1106.2 217.56 1110.92 216.84 1117.64 216.44C1120.2 216.28 1121.84 216.2 1122.56 216.2C1123.6 216.2 1124.52 216.56 1125.32 217.28C1126.12 217.92 1126.52 218.72 1126.52 219.68C1126.52 220.64 1125.56 221.48 1123.64 222.2C1120.92 223.24 1116.2 223.96 1109.48 224.36C1106.92 224.52 1105.28 224.6 1104.56 224.6ZM1149.79 224.6C1148.75 224.6 1147.83 224.28 1147.03 223.64C1146.23 222.92 1145.83 222.08 1145.83 221.12C1145.83 220.16 1146.79 219.32 1148.71 218.6C1151.43 217.56 1156.15 216.84 1162.87 216.44C1165.43 216.28 1167.07 216.2 1167.79 216.2C1168.83 216.2 1169.75 216.56 1170.55 217.28C1171.35 217.92 1171.75 218.72 1171.75 219.68C1171.75 220.64 1170.79 221.48 1168.87 222.2C1166.15 223.24 1161.43 223.96 1154.71 224.36C1152.15 224.52 1150.51 224.6 1149.79 224.6ZM1195.03 224.6C1193.99 224.6 1193.07 224.28 1192.27 223.64C1191.47 222.92 1191.07 222.08 1191.07 221.12C1191.07 220.16 1192.03 219.32 1193.95 218.6C1196.67 217.56 1201.39 216.84 1208.11 216.44C1210.67 216.28 1212.31 216.2 1213.03 216.2C1214.07 216.2 1214.99 216.56 1215.79 217.28C1216.59 217.92 1216.99 218.72 1216.99 219.68C1216.99 220.64 1216.03 221.48 1214.11 222.2C1211.39 223.24 1206.67 223.96 1199.95 224.36C1197.39 224.52 1195.75 224.6 1195.03 224.6Z"/></g></g></g></g>
     </svg>
     <div class="view" id="view">
-      <svg class="grid" viewBox="0 0 1879 1700" preserveAspectRatio="none" aria-hidden="true"><path d="M43.7 0V1700M96.8 0V1700M149.9 0V1700M203.0 0V1700M256.1 0V1700M309.2 0V1700M362.2 0V1700M415.3 0V1700M468.4 0V1700M521.5 0V1700M574.6 0V1700M627.7 0V1700M680.8 0V1700M733.9 0V1700M787.0 0V1700M840.1 0V1700M893.1 0V1700M946.2 0V1700M999.3 0V1700M1052.4 0V1700M1105.5 0V1700M1158.6 0V1700M1211.7 0V1700M1264.8 0V1700M1317.9 0V1700M1371.0 0V1700M1424.0 0V1700M1477.1 0V1700M1530.2 0V1700M1583.3 0V1700M1636.4 0V1700M1689.5 0V1700M1742.6 0V1700M1795.7 0V1700M1848.8 0V1700M0 53.0H1879M0 106.1H1879M0 159.2H1879M0 212.4H1879M0 265.5H1879M0 318.6H1879M0 371.7H1879M0 424.8H1879M0 478.0H1879M0 531.1H1879M0 584.2H1879M0 637.3H1879M0 690.4H1879M0 743.6H1879M0 796.7H1879M0 849.8H1879M0 902.9H1879M0 956.0H1879M0 1009.2H1879M0 1062.3H1879M0 1115.4H1879M0 1168.5H1879M0 1221.6H1879M0 1274.8H1879M0 1327.9H1879M0 1381.0H1879M0 1434.1H1879M0 1487.2H1879M0 1540.4H1879M0 1593.5H1879M0 1646.6H1879" vector-effect="non-scaling-stroke" shape-rendering="crispEdges"/></svg>
+      <canvas class="grid" id="grid" aria-hidden="true"></canvas>
       <div class="frame" id="frame">
         <svg viewBox="2201.7 466.5 884.4 1517.6" preserveAspectRatio="none" aria-hidden="true"><use href="#b-frame"/></svg>
         <div class="player" id="player" data-state="empty">
@@ -300,11 +300,11 @@ section:focus { outline:none; }
    cat: which tab (ads / motion / vfx).  Files: [name, Vimeo ID, shape]
    shape: leave out for vertical 9:16, 'f169' for horizontal, 'f54' for 5:4 */
 const CLIENTS = [
-  {cat:'ads',    name:'Дани_Петканов', files:[['maretti.mp4','1190765046'],['coca_cola.mp4','1190764972'],['bolt.mp4','1248729004']]},
+  {cat:'ads',    name:'Dani_Petkanov', files:[['maretti.mp4','1190765046'],['coca_cola.mp4','1190764972'],['bolt.mp4','1248729004']]},
   {cat:'ads',    name:'Kitch',         files:[['campaign.mp4','1214562745','f54']]},
   {cat:'ads',    name:'Minimart',      files:[['brand_film.mp4','1190765023','f169']]},
-  {cat:'ads',    name:'Ева_Николова',           files:[['reel_01.mp4','1190765010'],['reel_02.mp4','1190765200'],['reel_03.mp4','1190765013']]},
-  {cat:'ads',    name:'Антоанета_Джубрилова',       files:[['reel_01.mp4','1190764971'],['reel_02.mp4','1190764969']]},
+  {cat:'ads',    name:'Eva_Nikolova',           files:[['reel_01.mp4','1190765010'],['reel_02.mp4','1190765200'],['reel_03.mp4','1190765013']]},
+  {cat:'ads',    name:'Antoaneta',       files:[['reel_01.mp4','1190764971'],['reel_02.mp4','1190764969']]},
   {cat:'ads',    name:'Aylyakria',     files:[['reel_01.mp4','1190765148'],['reel_02.mp4','1190765147'],['reel_03.mp4','1190765119']]},
   {cat:'ads',    name:'Runners',       files:[['content.mp4','1233457516']]},
   {cat:'motion', name:'Creator_Flow',   files:[['product_01.mp4','1190765165'],['product_02.mp4','1190766192'],['product_03.mp4','1190765040']]},
@@ -502,6 +502,95 @@ $('seek').addEventListener('change', e => { dragging = false; if (vp) vp.setCurr
 P.addEventListener('pointermove', awake);
 P.addEventListener('pointerleave', () => P.classList.remove('awake'));
 
+/* ─── CORD GRID ───
+   Every crossing is a small weight on springs. Moving the cursor through plucks the cords. */
+{
+  const FEEL = { reach:170, kick:26, max:40, pitch:8, ring:.24, spread:900, sag:52 };  /* sizes in Figma px */
+  const cv = $('grid'), g = cv.getContext('2d'), EDGE = 24;
+  const xs = [0, ...Array.from({length:35}, (_, i) => 43.7 + 53.09*i), 1879], ys = [0, ...Array.from({length:31}, (_, i) => 53 + 53.12*i), 1700];
+  const C = xs.length, R = ys.length, N = C * R;
+  const hx = new Float32Array(N), hy = new Float32Array(N), ox = new Float32Array(N), oy = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N), px = new Float32Array(N), py = new Float32Array(N), loose = new Float32Array(N), sx = new Float32Array(N), sy = new Float32Array(N);
+  let u = 1, dpr = 1, on = false, loop = 0, last = 0, left = 0;
+  function size() {
+    const w = cv.clientWidth - 2*EDGE, h = cv.clientHeight - 2*EDGE; if (w <= 0 || h <= 0) return;
+    dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round((w + 2*EDGE) * dpr); cv.height = Math.round((h + 2*EDGE) * dpr);
+    u = w / 1879;
+    const snap = v => (Math.round(v * dpr) + (Math.round(dpr) % 2 ? .5 : 0)) / dpr;
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const i = r*C + c, a = xs[c] / 1879 * 2 - 1, b = ys[r] / 1700 * 2 - 1;
+      const k = Math.pow(Math.abs(a), 5) * Math.pow(Math.abs(b), 5);           /* only the corners hang loose */
+      loose[i] = k; sx[i] = -Math.sign(a) * k * FEEL.sag * u; sy[i] = (b < 0 ? 1 : -.55) * k * FEEL.sag * u;
+      hx[i] = snap(EDGE + xs[c] * u); hy[i] = snap(EDGE + ys[r] / 1700 * h);
+    }
+    draw(performance.now());
+  }
+  function step(dt) {
+    const w = 2 * Math.PI * FEEL.pitch, k = w*w, d = 2 / FEEL.ring, m = FEEL.max * u, s = FEEL.spread;
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const i = r*C + c, l = c ? i-1 : i, q = c < C-1 ? i+1 : i, t = r ? i-C : i, b = r < R-1 ? i+C : i;
+      vx[i] += (-k*ox[i] - d*vx[i] + s*(ox[l]+ox[q]+ox[t]+ox[b]-4*ox[i])) * dt;
+      vy[i] += (-k*oy[i] - d*vy[i] + s*(oy[l]+oy[q]+oy[t]+oy[b]-4*oy[i])) * dt;
+    }
+    for (let i = 0; i < N; i++) {
+      ox[i] = Math.max(-m, Math.min(m, ox[i] + vx[i]*dt)); oy[i] = Math.max(-m, Math.min(m, oy[i] + vy[i]*dt));
+    }
+  }
+  const curve = (i0, stride, n) => {
+    g.moveTo(px[i0], py[i0]);
+    for (let k = 1; k < n - 1; k++) { const i = i0 + k*stride, j = i + stride; k === n-2 ? g.quadraticCurveTo(px[i], py[i], px[j], py[j]) : g.quadraticCurveTo(px[i], py[i], (px[i]+px[j])/2, (py[i]+py[j])/2); }
+  };
+  function draw(now) {
+    const t = calm.matches ? 0 : now / 1000, sway = 9 * u;
+    for (let i = 0; i < N; i++) {
+      const k = loose[i];
+      px[i] = hx[i] + sx[i] + ox[i] + (k > .02 ? Math.sin(t*1.1 + hx[i]*.01) * k * sway : 0);
+      py[i] = hy[i] + sy[i] + oy[i] + (k > .02 ? Math.cos(t*.9 + hy[i]*.01) * k * sway : 0);
+    }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.lineWidth = 1; g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(255,255,255,.05)'; g.beginPath();
+    for (let c = 1; c < C-1; c++) curve(c, C, R);
+    for (let r = 1; r < R-1; r++) curve(r*C, 1, C);
+    g.stroke();
+    /* cords light up a touch while they vibrate */
+    const B = [[], [], []], top = 13 * u;
+    for (let r = 1; r < R-1; r++) for (let c = 1; c < C-1; c++) {
+      const i = r*C + c, e = Math.hypot(ox[i], oy[i]) / top; if (e > .12) B[e > .8 ? 2 : e > .4 ? 1 : 0].push(i);
+    }
+    B.forEach((list, n) => {
+      if (!list.length) return;
+      g.strokeStyle = `rgba(255,255,255,${[.035, .075, .13][n]})`; g.beginPath();
+      for (const i of list) for (const s of [1, C]) { g.moveTo((px[i-s]+px[i])/2, (py[i-s]+py[i])/2); g.quadraticCurveTo(px[i], py[i], (px[i]+px[i+s])/2, (py[i]+py[i+s])/2); }
+      g.stroke();
+    });
+  }
+  function frame(now) {
+    loop = on ? requestAnimationFrame(frame) : 0;
+    left = Math.min(.05, left + (now - last) / 1000); last = now;
+    while (left >= 1/120) { step(1/120); left -= 1/120; }
+    draw(now);
+  }
+  let mx = null, my = null;
+  addEventListener('pointermove', e => {
+    if (!on || calm.matches) return;
+    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, x0 = mx ?? x, y0 = my ?? y;
+    mx = x; my = y;
+    const dx = x - x0, dy = y - y0, len = Math.hypot(dx, dy), reach = FEEL.reach * u;
+    if (!len || len > 600 || x < -reach || y < -reach || x > b.width + reach || y > b.height + reach) return;
+    const w = 2 * Math.PI * FEEL.pitch, hit = FEEL.kick * u * w * Math.min(1, len / 14), nx = dx/len, ny = dy/len, lim = FEEL.max * u * w * .7;
+    for (let i = 0; i < N; i++) {
+      const ax = hx[i] - x0, ay = hy[i] - y0, p = Math.max(0, Math.min(len, ax*nx + ay*ny)), d = Math.hypot(ax - nx*p, ay - ny*p);
+      if (d >= reach) continue;
+      const f = Math.pow(1 - d/reach, 2) * hit;
+      vx[i] = Math.max(-lim, Math.min(lim, vx[i] + nx*f)); vy[i] = Math.max(-lim, Math.min(lim, vy[i] + ny*f));
+    }
+  }, {passive:true});
+  new ResizeObserver(size).observe(cv); small.addEventListener('change', size);
+  new IntersectionObserver(es => {
+    on = es[es.length-1].isIntersecting && !calm.matches;
+    if (on && !loop) { last = performance.now(); loop = requestAnimationFrame(frame); }
+  }).observe(cv);
+}
+
 /* ─── SCROLL-IN ANIMATIONS ─── */
 const once = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
@@ -524,7 +613,24 @@ small.addEventListener('change', crop); crop();
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   const c = $('cursor');
   document.documentElement.classList.add('has-cursor');
-  addEventListener('pointermove', e => { c.classList.add('on'); c.style.translate = `${e.clientX - 4}px ${e.clientY - 4.4}px`; }, {passive:true});
+  /* leans into the direction you move, then springs back upright */
+  let x = 0, y = 0, lastX = null, push = 0, tilt = 0, spin = 0, busy = false, then = 0;
+  const lean = now => {
+    const dt = Math.min(.032, (now - then) / 1000 || .016); then = now;
+    push *= Math.exp(-dt * 14);
+    spin += ((Math.max(-14, Math.min(14, push)) - tilt) * 420 - spin * 26) * dt;
+    tilt += spin * dt;
+    busy = Math.abs(tilt) + Math.abs(spin) + Math.abs(push) > .05;
+    c.style.rotate = busy ? tilt.toFixed(2) + 'deg' : '0deg';
+    if (busy) requestAnimationFrame(lean);
+  };
+  addEventListener('pointermove', e => {
+    c.classList.add('on'); x = e.clientX; y = e.clientY;
+    c.style.translate = `${x - 2.8}px ${y - 3.1}px`;
+    if (lastX !== null && !calm.matches) push += (x - lastX) * .55;
+    lastX = x; push = Math.max(-60, Math.min(60, push));
+    if (!busy && push) { busy = true; then = performance.now(); requestAnimationFrame(lean); }
+  }, {passive:true});
   addEventListener('pointerdown', () => c.classList.add('press'));
   addEventListener('pointerup', () => c.classList.remove('press'));
   document.documentElement.addEventListener('mouseleave', () => c.classList.remove('on'));
