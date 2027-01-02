@@ -54,13 +54,12 @@ section:focus, #hero:focus { outline:none; }
 }
 
 /* ── MENU (stays on top) ── */
-.nav { position:fixed; inset:0 0 auto; z-index:50; background:#000; animation:navin .7s var(--ease) both; }
+.nav { position:fixed; inset:0 0 auto; z-index:50; background:#000; }
 .nav svg { width:calc(var(--s)*3840*var(--navsize)); height:calc(var(--s)*154*var(--navsize)); margin:0 auto; overflow:visible; }
 .nav a .word path { fill-opacity:.5; transition:fill-opacity .25s; }
 .nav a.active .word path, .nav a:hover .word path, .nav a:focus-visible .word path { fill-opacity:1; }
 .under { transform-box:fill-box; transform-origin:0 50%; transform:scaleX(0); opacity:0; transition:transform .4s var(--ease), opacity .2s; }
 .nav a.active .under, .tab[aria-selected=true] .under { transform:none; opacity:1; }
-@keyframes navin { from { transform:translateY(-100%); } }
 
 /* logo: the video is white on black, "screen" drops the black on any menu colour */
 .logo { --d:max(calc(var(--s)*49.5), 14.4px); position:absolute; z-index:1; left:max(calc(var(--s)*74), 20px); top:0; height:100%; display:flex; align-items:center; gap:calc(var(--d)*.27); mix-blend-mode:screen;
