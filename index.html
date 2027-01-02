@@ -70,7 +70,7 @@ section:focus, #hero:focus { outline:none; }
 .logo:hover video { scale:1.12; }
 
 /* ── HOMEPAGE ── */
-#hero { --frame:calc(var(--u)*3840); position:relative; height:100svh; min-height:calc(var(--u)*2160); background:#000 url(assets/hero-first.webp) center/var(--frame) auto no-repeat; overflow:hidden; }
+#hero { --frame:calc(var(--u)*3840); position:relative; height:100svh; min-height:calc(var(--u)*2160); background:#000 center/var(--frame) auto no-repeat; overflow:hidden; }
 #hero h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 /* the whole 16:9 frame always fits; its edges are black, like the page */
 .hero-vid { position:absolute; left:50%; top:50%; width:var(--frame); height:auto; aspect-ratio:16/9; transform:translate(-50%,-50%); display:block; pointer-events:none; opacity:0;
@@ -540,15 +540,15 @@ function crop() {
 }
 small.addEventListener('change', crop); crop();
 
-/* hero video: the file holds the animation forwards, then the same thing backwards to second 1.
+/* hero video: the file holds the animation forwards, then the same thing backwards to 1:44 (1 s 44 frames).
    It plays from 0 on every page load, then loops START → END (forwards, backwards, forwards…) forever.
    The file carries on for a second past END with the same pictures as after START,
    so the second player can take over while the first is still running. */
 {
-  const START = 66/60, END = 1806/60, hero = $('hero'), phone = matchMedia('(max-width:760px)'), V = [...hero.querySelectorAll('.hero-vid')];
+  const START = 104/60, END = 1768/60, hero = $('hero'), phone = matchMedia('(max-width:760px)'), V = [...hero.querySelectorAll('.hero-vid')];
   let cur = 0, near = true, busy = false;
   const still = () => hero.classList.add('static');
-  const src = v => { v.muted = true; v.preload = 'auto'; v.src = phone.matches ? 'assets/hero-phone.mp4?v=2' : 'assets/hero.mp4?v=2'; };
+  const src = v => { v.muted = true; v.preload = 'auto'; v.src = phone.matches ? 'assets/hero-phone.mp4?v=3' : 'assets/hero.mp4?v=3'; };
   const go = () => {
     if (!near || document.hidden || calm.matches || busy || !V[cur].paused) return;
     if (V[cur].ended) return swap();
