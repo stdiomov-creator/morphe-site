@@ -76,7 +76,7 @@ section:focus, #hero:focus { outline:none; }
 .hero-vid { position:absolute; left:50%; top:50%; width:var(--frame); height:auto; aspect-ratio:16/9; transform:translate(-50%,-50%); display:block; pointer-events:none; opacity:0;
   --m:linear-gradient(transparent 1%,#000 13%,#000 88%,transparent 99%); -webkit-mask-image:var(--m),var(--mx,linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)); mask-image:var(--m),var(--mx,linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)); -webkit-mask-composite:source-in; mask-composite:intersect; }
 .hero-vid.on { opacity:1; }
-#hero.static { background-image:url(assets/hero-still.webp); }
+#hero.static { background-image:url(assets/hero-still.webp?v=2); }
 #hero.static .hero-vid { display:none; }
 
 /* ── WORK SECTION ── */
@@ -212,8 +212,7 @@ section:focus, #hero:focus { outline:none; }
 /* ── PHONES + PORTRAIT TABLETS ── */
 @media (max-width:760px), (orientation:portrait) {
   :root { --s:calc(100vw / 1240); --tree:.72; }
-  #hero { min-height:0; --frame:209vw; }
-  .hero-vid { width:calc(var(--frame)*.5625); aspect-ratio:1; --mx:linear-gradient(#000,#000); }   /* phones get the square middle of the frame */
+  #hero { min-height:0; --frame:100vw; }
   .nav svg { width:72%; height:auto; padding:5px 0; }
   .logo { left:13px; --d:20.7px; }
   .stage { width:100%; min-height:0; padding:64px 0 40px; }
@@ -224,6 +223,11 @@ section:focus, #hero:focus { outline:none; }
   .frame.f54 { --w:1060; --h:848; }
   .list { width:100%; padding:calc(var(--s)*80) 0 0; }
   .list-in { margin-left:calc(var(--s)*-255); }
+}
+/* phones only: the square middle of the frame, so the title stays readable */
+@media (max-width:760px) {
+  #hero { --frame:209vw; }
+  .hero-vid { width:calc(var(--frame)*.5625); aspect-ratio:1; --mx:linear-gradient(#000,#000); }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:0s !important; transition-delay:0s !important; animation-duration:.01s !important; animation-delay:0s !important; animation-iteration-count:1 !important; } }
 </style>
@@ -541,10 +545,10 @@ small.addEventListener('change', crop); crop();
    The file carries on for a second past END with the same pictures as after START,
    so the second player can take over while the first is still running. */
 {
-  const START = 66/60, END = 3522/60, hero = $('hero'), V = [...hero.querySelectorAll('.hero-vid')];
+  const START = 66/60, END = 1806/60, hero = $('hero'), phone = matchMedia('(max-width:760px)'), V = [...hero.querySelectorAll('.hero-vid')];
   let cur = 0, near = true, busy = false;
   const still = () => hero.classList.add('static');
-  const src = v => { v.muted = true; v.preload = 'auto'; v.src = small.matches ? 'assets/hero-phone.mp4' : 'assets/hero.mp4'; };
+  const src = v => { v.muted = true; v.preload = 'auto'; v.src = phone.matches ? 'assets/hero-phone.mp4?v=2' : 'assets/hero.mp4?v=2'; };
   const go = () => {
     if (!near || document.hidden || calm.matches || busy || !V[cur].paused) return;
     if (V[cur].ended) return swap();
@@ -566,7 +570,7 @@ small.addEventListener('change', crop); crop();
   };
   const watch = () => {
     const v = V[cur];
-    if (!V[1].src && v.currentTime > 10) { src(V[1]); V[1].currentTime = START; }   /* get the second player ready in good time */
+    if (!V[1].src && v.currentTime > END - 12) { src(V[1]); V[1].currentTime = START; }   /* get the second player ready in good time */
     if (!busy && !v.paused && v.currentTime >= END) swap();
     requestAnimationFrame(watch);
   };
@@ -575,7 +579,7 @@ small.addEventListener('change', crop); crop();
   else {
     V.forEach((v, i) => { v.addEventListener('ended', () => { if (v === V[cur]) swap(); }); });
     V[0].addEventListener('error', () => { if (V[0].getAttribute('src')) still(); });
-    load(); small.addEventListener('change', load); requestAnimationFrame(watch);
+    load(); phone.addEventListener('change', load); requestAnimationFrame(watch);
     new IntersectionObserver(([e]) => { near = e.isIntersecting; near ? go() : V[cur].pause(); }).observe(hero);
     document.addEventListener('visibilitychange', go); addEventListener('pointerdown', go, {once:true});
   }
