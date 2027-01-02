@@ -70,13 +70,14 @@ section:focus, #hero:focus { outline:none; }
 .logo:hover video { scale:1.12; }
 
 /* ── HOMEPAGE ── */
-#hero { --frame:calc(var(--u)*3840); position:relative; height:100svh; min-height:calc(var(--u)*2160); background:#000 center/var(--frame) auto no-repeat; overflow:hidden; }
+#hero { --frame:calc(var(--u)*3840*.9); --up:5svh; position:relative;   /* video size (.9 = 90%) and how far it sits above the middle */
+  height:100svh; min-height:calc(var(--u)*2160); background:#000 50% calc(50% - var(--up))/var(--frame) auto no-repeat; overflow:hidden; }
 #hero h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 /* the whole 16:9 frame always fits; its edges are black, like the page */
-.hero-vid { position:absolute; left:50%; top:50%; width:var(--frame); height:auto; aspect-ratio:16/9; transform:translate(-50%,-50%); display:block; pointer-events:none; opacity:0;
+.hero-vid { position:absolute; left:50%; top:calc(50% - var(--up)); width:var(--frame); height:auto; aspect-ratio:16/9; transform:translate(-50%,-50%); display:block; pointer-events:none; opacity:0;
   --m:linear-gradient(transparent 1%,#000 13%,#000 88%,transparent 99%); -webkit-mask-image:var(--m),var(--mx,linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)); mask-image:var(--m),var(--mx,linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)); -webkit-mask-composite:source-in; mask-composite:intersect; }
 .hero-vid.on { opacity:1; }
-#hero.static { background-image:url(assets/hero-still.webp?v=2); }
+#hero.static { background-image:url(assets/hero-still.webp?v=3); }
 #hero.static .hero-vid { display:none; }
 
 /* ── WORK SECTION ── */
@@ -212,7 +213,7 @@ section:focus, #hero:focus { outline:none; }
 /* ── PHONES + PORTRAIT TABLETS ── */
 @media (max-width:760px), (orientation:portrait) {
   :root { --s:calc(100vw / 1240); --tree:.72; }
-  #hero { min-height:0; --frame:100vw; }
+  #hero { min-height:0; --frame:90vw; }
   .nav svg { width:72%; height:auto; padding:5px 0; }
   .logo { left:13px; --d:20.7px; }
   .stage { width:100%; min-height:0; padding:64px 0 40px; }
@@ -226,7 +227,7 @@ section:focus, #hero:focus { outline:none; }
 }
 /* phones only: the square middle of the frame, so the title stays readable */
 @media (max-width:760px) {
-  #hero { --frame:209vw; }
+  #hero { --frame:188vw; }
   .hero-vid { width:calc(var(--frame)*.5625); aspect-ratio:1; --mx:linear-gradient(#000,#000); }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:0s !important; transition-delay:0s !important; animation-duration:.01s !important; animation-delay:0s !important; animation-iteration-count:1 !important; } }
